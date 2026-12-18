@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+.DS_Thumbs
+deploy/quillock-signaling.service
+deploy/oci-nginx.conf
+deploy/DEPLOY.md
+deploy/deploy-quillock.sh
+deploy/upload-to-oci.sh

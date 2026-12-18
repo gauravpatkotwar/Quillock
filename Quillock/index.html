@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quillock — Voice & Video Calls</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Auth screens -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="logo">📞</div>
+        <h1>Quillock</h1>
+      </div>
+      <p class="subtitle">Secure voice and video calls.</p>
+
+      <div class="auth-tabs">
+        <button class="tab active" data-tab="login">Log in</button>
+        <button class="tab" data-tab="signup">Sign up</button>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <div class="form-group">
+          <label>Phone number</label>
+          <input type="tel" id="phone" placeholder="+1 234 567 8900" required />
+        </div>
+        <div class="form-group" id="password-group" style="display:none">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="auth-btn">Continue</button>
+      </form>
+      <p class="divider"><span>or</span></p>
+      <button class="btn btn-outline btn-block" id="guest-btn">Continue as guest</button>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="screen app hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+        <div class="status" id="status">Online</div>
+      </div>
+      <div class="header-center">
+        <h2 id="view-title">Calls</h2>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="search-btn" aria-label="Search">🔍</button>
+        <button class="icon-btn" id="profile-btn" aria-label="Profile">👤</button>
+      </div>
+    </header>
+
+    <nav class="sidebar hidden">
+      <div class="sidebar-header">
+        <div class="user-avatar" id="sidebar-avatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">You</div>
+          <div class="user-status">Online</div>
+        </div>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-view="calls">
+          <span class="icon">📞</span>
+          <span class="label">Calls</span>
+        </li>
+        <li class="nav-item" data-view="chats">
+          <span class="icon">💬</span>
+          <span class="label">Chats</span>
+        </li>
+        <li class="nav-item" data-view="contacts">
+          <span class="icon">👥</span>
+          <span class="label">Contacts</span>
+        </li>
+      </ul>
+      <div class="nav-footer">
+        <button class="btn btn-outline btn-block" id="new-call-btn">New call</button>
+        <button class="btn btn-outline btn-block" id="logout-btn">Log out</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <section id="view-calls" class="view active">
+        <div class="toolbar">
+          <h3>Recent calls</h3>
+          <button class="btn btn-primary" id="start-call-btn">+ New call</button>
+        </div>
+        <div class="calls-list" id="calls-list">
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>No recent calls</p>
+            <p class="hint">Start a voice or video call with a contact.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-chats" class="view hidden">
+        <div class="toolbar">
+          <h3>Chats</h3>
+          <button class="btn btn-outline" id="new-chat-btn">New chat</button>
+        </div>
+        <div class="chats-list" id="chats-list">
+          <div class="empty-state">
+            <div class="empty-icon">💬</div>
+            <p>No chats yet</p>
+            <p class="hint">Start a conversation with a contact.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-contacts" class="view hidden">
+        <div class="toolbar">
+          <h3>Contacts</h3>
+          <button class="btn btn-outline" id="add-contact-btn">Add contact</button>
+        </div>
+        <div class="contacts-list" id="contacts-list"></div>
+      </section>
+    </main>
+
+    <div id="call-overlay" class="call-overlay hidden">
+      <div class="call-container">
+        <div class="video-grid">
+          <div class="video-cell main-video">
+            <video id="local-video" autoplay muted playsinline></video>
+            <div class="video-label">You</div>
+            <div class="video-controls-overlay">
+              <button class="ctrl-btn" id="toggle-mic" title="Mute/unmute microphone">🎤</button>
+              <button class="ctrl-btn" id="toggle-cam" title="Turn camera on/off">📷</button>
+              <button class="ctrl-btn" id="toggle-speaker" title="Speaker / earpiece">🔊</button>
+            </div>
+          </div>
+          <div class="video-cell remote-video">
+            <video id="remote-video" autoplay playsinline></video>
+            <div class="video-label" id="remote-name">Contact</div>
+            <div class="call-status" id="call-status">Calling...</div>
+          </div>
+        </div>
+
+        <div class="call-info">
+          <div id="call-timer">00:00</div>
+          <div id="call-mode">Video call</div>
+        </div>
+
+        <div class="call-controls">
+          <button class="ctrl-btn danger" id="end-call-btn" title="End call">📞</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="incoming-call" class="incoming-call hidden">
+      <div class="incoming-card">
+        <div class="incoming-avatar" id="incoming-avatar">?</div>
+        <div class="incoming-text">
+          <div class="incoming-label">Incoming call</div>
+          <div class="incoming-name" id="incoming-name">Unknown caller</div>
+          <div class="incoming-mode" id="incoming-mode">Video call</div>
+        </div>
+        <div class="incoming-actions">
+          <button class="btn btn-outline" id="decline-call">Decline</button>
+          <button class="btn btn-success" id="accept-call">Accept</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Set your production signaling URL here (e.g. "https://quillock-signaling.onrender.com")
+    // Leave unset to use localhost:3001 for local development
+    window.SIGNALING_URL = "";
+  </script>
+  <script src="js/ui.js"></script>
+  <script src="js/webrtc.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

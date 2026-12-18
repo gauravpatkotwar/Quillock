@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quillock — Encrypted Messaging</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="css/messaging.css" />
+</head>
+<body>
+  <!-- Auth / setup screen -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="logo">🔐</div>
+        <h1>Quillock</h1>
+      </div>
+      <p class="subtitle">End-to-end encrypted messaging. Your keys, your device.</p>
+
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" id="user-name" placeholder="Alex" required maxlength="30" />
+      </div>
+      <button class="btn btn-primary btn-block" id="setup-keys">Generate my encryption keys</button>
+      <p id="key-status" class="key-status"></p>
+
+      <div class="divider"><span>or</span></div>
+
+      <button class="btn btn-outline btn-block" id="load-keys">Use existing keys</button>
+    </div>
+  </div>
+
+  <!-- Messaging app -->
+  <div id="app" class="screen app hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="back-btn" aria-label="Back">◀</button>
+        <div class="user-badge" id="user-badge">🔐</div>
+      </div>
+      <div class="header-center">
+        <h2 id="conv-title">Conversations</h2>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="new-chat-btn" aria-label="New chat">✏️</button>
+        <button class="icon-btn" id="keys-btn" aria-label="My keys">🗝️</button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Conversations list -->
+      <aside class="conv-list">
+        <div class="list-header">
+          <input type="text" id="conv-search" placeholder="Search conversations" />
+        </div>
+        <ul id="conv-items" class="conv-items"></ul>
+        <div class="empty-conv">
+          <div class="empty-icon">💬</div>
+          <p>No conversations yet</p>
+          <p class="hint">Start a new encrypted chat.</p>
+        </div>
+      </aside>
+
+      <!-- Chat window -->
+      <section class="chat-window hidden" id="chat-window">
+        <div class="chat-header">
+          <div class="chat-peer">
+            <div class="peer-avatar" id="peer-avatar">?</div>
+            <div class="peer-info">
+              <div class="peer-name" id="peer-name">Contact</div>
+              <div class="peer-status" id="peer-status">Encrypted</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="chat-input-area">
+          <div class="input-wrap">
+            <input type="text" id="message-input" placeholder="Type a message…" />
+            <button class="btn btn-primary" id="send-btn" aria-label="Send">➤</button>
+          </div>
+          <div class="input-hint" id="input-hint">End-to-end encrypted</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Key exchange modal -->
+  <div id="key-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>My encryption keys</h3>
+      <p class="modal-hint">Share your public key with a contact to start an encrypted chat.</p>
+      <div class="key-display">
+        <label>Public key (share this):</label>
+        <textarea id="public-key" readonly></textarea>
+        <button class="btn btn-outline" id="copy-public-key">Copy</button>
+      </div>
+      <div class="key-display">
+        <label>Enter their public key:</label>
+        <textarea id="their-public-key" placeholder="Paste their public key here"></textarea>
+        <button class="btn btn-primary" id="add-peer-key">Add contact key</button>
+      </div>
+      <button class="btn btn-block" id="close-key-modal">Done</button>
+    </div>
+  </div>
+
+  <script src="../js/ui.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/messaging.js"></script>
+  <script src="js/messaging-ui.js"></script>
+</body>
+</html>
